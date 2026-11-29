@@ -1,6 +1,6 @@
 plugins {
     java
-    id("com.gradleup.shadow") version "8.3.3"
+    id("com.gradleup.shadow") version "9.6.1"
 }
 
 group = "com.github.nutt1101"
@@ -24,7 +24,7 @@ repositories {
 
 dependencies {
     implementation("de.tr7zw:item-nbt-api:2.15.7")
-    compileOnly("io.papermc.paper:paper-api:26.3.build.249-stable")
+    compileOnly("io.papermc.paper:paper-api:26.3.build.265-stable")
     compileOnly("me.clip:placeholderapi:2.11.6")
     compileOnly(files("./libs/Residence5.1.4.3.jar"))
 }
@@ -39,7 +39,7 @@ listOf("compileClasspath", "runtimeClasspath").forEach { name ->
 
 tasks.withType<JavaCompile>().configureEach {
     options.encoding = "UTF-8"
-    options.release.set(21)
+    options.release.set(25)
 }
 
 tasks.processResources {
