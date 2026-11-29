@@ -1,5 +1,8 @@
 package com.github.nutt1101.event;
 
+import java.util.Locale;
+import org.bukkit.Registry;
+import org.bukkit.NamespacedKey;
 import com.bekvon.bukkit.residence.api.ResidenceApi;
 import com.bekvon.bukkit.residence.containers.Flags;
 import com.bekvon.bukkit.residence.protection.ClaimedResidence;
@@ -97,7 +100,7 @@ public class HitEvent implements Listener {
                         }
                         // hitEntity.getWorld().dropItem(hitEntity.getLocation(), entityToItemStack(entity));
                         if (!(ConfigSetting.catchSuccessSound.equals("FALSE"))) {
-                            player.playSound(player.getLocation(), Sound.valueOf(ConfigSetting.catchSuccessSound), 1f, 1f);
+                            player.playSound(player.getLocation(), soundByName(ConfigSetting.catchSuccessSound), 1f, 1f);
                         }
 
                         BrilliantDropInHook.drop(player, hitLocation, capture(hitEntity, player));
@@ -220,4 +223,19 @@ public class HitEvent implements Listener {
         return checkCustom;
     }
 
+    private static Sound soundByName(String name) {
+        NamespacedKey key = NamespacedKey.fromString(name.toLowerCase(Locale.ROOT));
+        Sound sound = key == null ? null : Registry.SOUNDS.get(key);
+        if (sound == null) {
+            try {
+                sound = (Sound) Sound.class.getField(name).get(null);
+            } catch (NoSuchFieldException | IllegalAccessException e) {
+                sound = null;
+            }
+        }
+        if (sound == null) {
+            throw new IllegalArgumentException("No sound found with the name " + name);
+        }
+        return sound;
+    }
 }

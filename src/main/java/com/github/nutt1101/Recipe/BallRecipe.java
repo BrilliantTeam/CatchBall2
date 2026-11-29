@@ -38,7 +38,7 @@ public class BallRecipe {
                 String ItemName = config.getString("Recipe.key." + key).toUpperCase();
                 if (ItemName instanceof String) {
                     if (ItemName.equals("GOLDEGG")) {
-                        ballRecipe.setIngredient(key.charAt(0), new RecipeChoice.ExactChoice(GoldEgg.makeGoldEgg()));
+                        ballRecipe.setIngredient(key.charAt(0), RecipeChoice.exactChoice(GoldEgg.makeGoldEgg()));
                     } else {
                         ballRecipe.setIngredient(key.charAt(0), Material.valueOf(ItemName));
                     }
