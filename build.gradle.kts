@@ -23,7 +23,7 @@ repositories {
 }
 
 dependencies {
-    implementation("de.tr7zw:item-nbt-api:2.15.7")
+    implementation("de.tr7zw:item-nbt-api:2.16.2")
     compileOnly("io.papermc.paper:paper-api:26.3.build.265-stable")
     compileOnly("me.clip:placeholderapi:2.11.6")
     compileOnly(files("./libs/Residence5.1.4.3.jar"))
@@ -58,6 +58,7 @@ tasks.build {
 tasks.shadowJar {
     archiveFileName.set("CatchBall-${project.version}.jar")
     minimize()
+    relocate("de.tr7zw.changeme.nbtapi", "com.github.nutt1101.nbtapi")
 }
 
 tasks.jar {

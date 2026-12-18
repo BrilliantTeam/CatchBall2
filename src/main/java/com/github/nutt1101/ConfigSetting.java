@@ -89,7 +89,7 @@ public class ConfigSetting {
         ShowParticles = !config.isSet("ShowParticles")
                 || config.getBoolean("ShowParticles");
         CustomParticles = config.isSet("CustomParticles") ? config.getString("CustomParticles") : "CLOUD";
-        catchFailRate = !config.isSet("catchFailRate") ? config.getDouble("catchFailRate")
+        catchFailRate = config.isSet("catchFailRate") ? config.getDouble("catchFailRate")
         : 0.1;
 
         try {
